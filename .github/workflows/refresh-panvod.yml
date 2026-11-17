@@ -1,0 +1,30 @@
+name: refresh panvod & resourcesite
+
+on:
+  schedule:
+    - cron: "0 3 * * 1"
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  refresh:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Get mihomo
+        run: |
+          curl -fsSL -o mihomo.gz \
+            https://github.com/MetaCubeX/mihomo/releases/download/v1.19.34/mihomo-linux-amd64-compatible-v1.19.34.gz
+          gunzip mihomo.gz
+          chmod +x mihomo
+      - name: Regenerate rulesets
+        run: python3 scripts/refresh_panvod.py --mihomo ./mihomo --out .
+      - name: Commit if changed
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add PanVod_D.mrs ResourceSite_D.mrs ResourceSite_I.mrs
+          git diff --cached --quiet || git commit -m "chore: refresh PanVod/ResourceSite rulesets"
+          git push
