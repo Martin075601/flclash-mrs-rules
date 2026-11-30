@@ -1,0 +1,9 @@
+[Unit]
+Description=Weekly FlClash MRS ruleset refresh
+
+[Timer]
+OnCalendar=Mon *-*-* 03:00:00 UTC
+Persistent=true
+
+[Install]
+WantedBy=timers.target

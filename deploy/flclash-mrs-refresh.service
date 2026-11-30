@@ -1,0 +1,16 @@
+[Unit]
+Description=Refresh the FlClash production MRS rulesets
+Wants=network-online.target
+After=network-online.target
+
+[Service]
+Type=oneshot
+User=flclash-rules
+Group=flclash-rules
+ExecStart=/opt/flclash-mrs-refresh/run-refresh.sh
+TimeoutStartSec=10min
+NoNewPrivileges=true
+PrivateTmp=true
+ProtectHome=true
+ProtectSystem=strict
+ReadWritePaths=/opt/flclash-mrs-refresh/state
